@@ -1,59 +1,39 @@
 /* ==========================================================================
-   Design tokens — Korlap-inspired light palette
+   Design tokens — monospace terminal style
    ========================================================================== */
 
 :root {
-    /* Surfaces */
-    --bg-page: #f7f4ef;
-    --bg-card: #eee9e0;
-    --bg-card-hover: #e8e2d7;
+    --font-color-heading: black;
+    --font-color-main: rgb(81, 81, 81);
+    --font-color-emp: rgb(26, 26, 26);
+    --font-color-emp-less: rgb(117, 117, 117);
+    --font-color-emp-less-less: rgb(165, 165, 165);
+    --font-color-faded: rgb(154, 154, 154);
 
-    /* Borders */
-    --border: #dbd4c7;
-    --border-strong: #c8bfb0;
+    --accent-color-1: #A20021;
+    --accent-color-2: #F52F57;
+    --accent-color-3: #F79D5C;
+    --accent-color-4: #F3752B;
+    --accent-color-5: #EDEDF4;
 
-    /* Text scale (lightest -> darkest) */
-    --text-faint: #b5ab9a;
-    --text-muted: #8a8073;
-    --text-secondary: #5c5449;
-    --text-primary: #1a1714;
+    --bg-color-main: white;
 
-    /* Accent */
-    --accent: #9a7a48;
-    --accent-hover: #7d6238;
-    --accent-soft: rgba(154, 122, 72, 0.12);
-
-    /* Typography */
-    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
-                 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-mono: "JetBrains Mono", "SF Mono", SFMono-Regular, Menlo, Consolas,
+    --std-font-size: 14px;
+    --font-mono: "Fira Code", "SF Mono", SFMono-Regular, Menlo, Consolas,
                  "Liberation Mono", monospace;
 
-    /* Radii */
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-
-    /* Spacing rhythm */
-    --space-1: 4px;
-    --space-2: 8px;
-    --space-3: 12px;
-    --space-4: 16px;
-    --space-5: 24px;
-    --space-6: 32px;
-    --space-7: 48px;
+    --h1-content-before: "> ";
+    --h2-content-before: ">> ";
+    --h3-content-before: ">>> ";
 }
 
 /* ==========================================================================
    Reset and base
    ========================================================================== */
 
-*,
-*::before,
-*::after {
+* {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 html {
@@ -61,20 +41,18 @@ html {
 }
 
 body {
-    font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.65;
-    color: var(--text-primary);
-    background-color: var(--bg-page);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    color: var(--font-color-main);
+    background-color: var(--bg-color-main);
+    margin-bottom: 40px;
+    line-height: calc(var(--std-font-size) * 1.5);
+    font-family: var(--font-mono);
+    font-size: var(--std-font-size);
 }
 
 .container {
-    width: 90%;
-    max-width: 820px;
     margin: 0 auto;
-    padding: var(--space-5) 0;
+    max-width: 700px;
+    padding: 0 20px;
 }
 
 /* ==========================================================================
@@ -82,208 +60,278 @@ body {
    ========================================================================== */
 
 a {
-    color: var(--accent);
+    color: var(--accent-color-2);
     text-decoration: none;
-    transition: color 0.15s ease;
+    border-bottom: .5px dashed var(--accent-color-2);
 }
 
 a:hover {
-    color: var(--accent-hover);
-    text-decoration: underline;
-    text-underline-offset: 2px;
+    color: var(--accent-color-3);
+    border-bottom: .5px dashed var(--accent-color-3);
 }
 
 a:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 1px solid var(--accent-color-2);
     outline-offset: 2px;
-    border-radius: var(--radius-sm);
 }
 
 /* ==========================================================================
-   Header
+   Headings — prompt-style prefixes
    ========================================================================== */
 
-header {
-    background-color: var(--bg-page);
-    border-bottom: 1px solid var(--border);
-    padding: var(--space-5) 0 var(--space-4);
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--font-color-heading);
+    font-size: var(--std-font-size);
+    font-weight: bold;
+    margin-bottom: 10px;
+    margin-top: 20px;
 }
 
-header h1 {
-    font-size: 2rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-    color: var(--text-primary);
+h1:before {
+    content: var(--h1-content-before);
+    color: var(--accent-color-1);
 }
 
-.subtitle {
-    margin-top: var(--space-2);
-    font-size: 1rem;
-    font-weight: 400;
-    color: var(--text-secondary);
+h2:before {
+    content: var(--h2-content-before);
+    color: var(--accent-color-2);
 }
 
-/* ==========================================================================
-   Navigation
-   ========================================================================== */
-
-nav ul {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
-}
-
-nav a {
-    display: inline-block;
-    padding: var(--space-1) var(--space-3);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background-color: var(--bg-card);
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-    font-weight: 500;
-    transition: background-color 0.15s ease, border-color 0.15s ease,
-                color 0.15s ease;
-}
-
-nav a:hover {
-    background-color: var(--bg-card-hover);
-    border-color: var(--border-strong);
-    color: var(--text-primary);
-    text-decoration: none;
-}
-
-/* ==========================================================================
-   Sections and headings
-   ========================================================================== */
-
-section {
-    margin-bottom: var(--space-7);
+h3:before {
+    content: var(--h3-content-before);
+    color: var(--accent-color-3);
 }
 
 h2 {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    padding-bottom: var(--space-2);
-    margin-bottom: var(--space-4);
-    border-bottom: 1px solid var(--border);
+    color: var(--font-color-emp-less);
 }
 
 h3 {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.35;
-    color: var(--text-primary);
+    color: var(--font-color-emp-less-less);
 }
 
-h3 a {
-    color: var(--text-primary);
+/* The page title is centred and unprefixed. */
+main > h1:first-child,
+.post-header h1 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 40px;
 }
 
-h3 a:hover {
-    color: var(--accent);
-}
-
-.content > p {
-    color: var(--text-secondary);
+main > h1:first-child:before,
+.post-header h1:before {
+    content: "";
 }
 
 /* ==========================================================================
-   Card panels — achievements, projects, blog posts
+   Block elements
    ========================================================================== */
 
-.content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
+/* No width here: these are block elements and already fill the container.
+   Setting width: 100% would make the lists overflow by their padding-left,
+   since the reset leaves box-sizing at content-box. */
+ul,
+ol,
+p {
+    margin-bottom: 20px;
 }
 
+ul,
+ol {
+    padding-left: 20px;
+}
+
+p img {
+    max-width: 80%;
+    display: block;
+    margin: 0 auto;
+}
+
+hr {
+    margin: 20px 0;
+    border: none;
+    border-bottom: 1px dashed var(--accent-color-3);
+    width: 100%;
+}
+
+blockquote {
+    margin: 20px 0;
+    padding: 5px 10px;
+    border: #b6b6b6 1px solid;
+    border-left: 7px solid var(--accent-color-2);
+    background-color: var(--accent-color-5);
+    color: var(--font-color-emp-less);
+    font-style: italic;
+    border-radius: 5px;
+}
+
+blockquote p {
+    margin-bottom: 0;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+table th,
+table td {
+    border: 1px solid #b6b6b6;
+    padding: 4px 8px;
+    text-align: left;
+}
+
+/* ==========================================================================
+   Code
+   ========================================================================== */
+
+pre {
+    margin: 20px 0;
+    padding: 10px;
+    overflow-x: auto;
+    border: #b6b6b6 1px solid;
+    background-color: var(--accent-color-5);
+    tab-size: 4;
+}
+
+code {
+    font-family: var(--font-mono);
+    line-height: 16px;
+    padding: 1px 4px;
+    border: #b6b6b6 1px solid;
+    background-color: var(--accent-color-5);
+}
+
+pre code {
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+code.hljs {
+    background-color: var(--accent-color-5);
+}
+
+/* ==========================================================================
+   Site navigation
+   ========================================================================== */
+
+.site-nav .container {
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.site-nav ul {
+    list-style: none;
+    display: inline;
+    margin: 0;
+    padding: 0;
+}
+
+.site-nav li {
+    display: inline;
+}
+
+.site-nav li:before {
+    content: " / ";
+    color: var(--font-color-emp-less-less);
+}
+
+.site-nav a,
+.site-nav .site-name {
+    font-weight: bold;
+    border: none;
+    text-decoration: underline;
+}
+
+.site-nav .site-name {
+    color: var(--font-color-heading);
+}
+
+.site-nav .site-name:hover,
+.site-nav a:hover {
+    color: var(--accent-color-3);
+}
+
+/* ==========================================================================
+   Home page content
+   ========================================================================== */
+
+.hero p {
+    margin-bottom: 40px;
+}
+
+section {
+    margin-bottom: 20px;
+}
+
+.content {
+    display: block;
+}
+
+/* Cards stay flat — the heading prefixes carry the structure. */
 .achievements,
 .project,
 .post,
-.card,
-.post-list > li {
-    padding: var(--space-4) var(--space-5);
-    background-color: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+.card {
+    margin-bottom: 20px;
 }
 
-.achievements:hover,
-.project:hover,
-.post:hover,
-.card:hover,
-.post-list > li:hover {
-    background-color: var(--bg-card-hover);
-    border-color: var(--border-strong);
+.meta,
+.authors,
+.excerpt,
+.abstract {
+    color: var(--font-color-emp-less);
 }
-
-.achievements > * + *,
-.project > * + *,
-.post > * + *,
-.card > * + * {
-    margin-top: var(--space-2);
-}
-
-/* Blog post cards get a clickable title treatment */
-.post h3 a::after {
-    content: " →";
-    color: var(--text-faint);
-    transition: color 0.15s ease;
-}
-
-.post h3 a:hover::after {
-    color: var(--accent);
-}
-
-/* --- Card meta lines --------------------------------------------------- */
 
 .meta {
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--text-muted);
-    margin-top: var(--space-1);
+    margin-bottom: 5px;
 }
 
-.meta + .meta {
-    margin-top: 0;
-}
-
-.meta a {
-    color: var(--accent);
-}
-
-.authors {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-}
-
-.abstract,
-.post p,
-.project p {
-    font-size: 0.9375rem;
-    color: var(--text-secondary);
-}
-
-/* Tag / badge pill usable on any card */
 .tag {
-    display: inline-block;
-    padding: 2px var(--space-2);
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    background-color: var(--accent-soft);
-    color: var(--accent);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    color: var(--accent-color-1);
+}
+
+.tag:before {
+    content: "[";
+}
+
+.tag:after {
+    content: "]";
+}
+
+/* ==========================================================================
+   Blog index listing
+   ========================================================================== */
+
+.post-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.post-list > li {
+    margin-bottom: 20px;
+}
+
+.post-list h2 {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.post-list h2 a {
+    color: var(--font-color-emp);
+}
+
+.post-list h2 a:hover {
+    color: var(--accent-color-3);
+}
+
+.excerpt {
+    margin-bottom: 0;
 }
 
 /* ==========================================================================
@@ -292,72 +340,63 @@ h3 a:hover {
 
 .contact-icons {
     display: flex;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
 }
 
 .contact-icons a {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.contact-icons a:hover {
-    background-color: var(--bg-card-hover);
-    border-color: var(--border-strong);
+    border: none;
 }
 
 .icon {
     width: 18px;
     height: 18px;
-    fill: var(--text-secondary);
-    transition: fill 0.15s ease;
+    fill: var(--accent-color-2);
 }
 
 .contact-icons a:hover .icon {
-    fill: var(--accent);
+    fill: var(--accent-color-3);
 }
 
 /* ==========================================================================
-   Code
+   Article prose
    ========================================================================== */
 
-pre {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: var(--space-4);
-    overflow-x: auto;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--text-primary);
-    margin: var(--space-4) 0;
-    tab-size: 4;
+.post-header {
+    margin-bottom: 20px;
 }
 
-code {
-    font-family: var(--font-mono);
-    font-size: 0.85em;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 1px 5px;
-    color: var(--text-primary);
+.post-header .meta {
+    text-align: center;
+    color: var(--font-color-faded);
 }
 
-pre code {
-    background-color: transparent;
-    border: 0;
-    padding: 0;
-    border-radius: 0;
-    font-size: inherit;
+/* ==========================================================================
+   Helpers
+   ========================================================================== */
+
+.caption {
+    text-align: center;
+    font-size: var(--std-font-size);
+    color: var(--font-color-faded);
+}
+
+.faded {
+    color: var(--font-color-faded);
+}
+
+.faded:before {
+    content: "『 ";
+}
+
+.faded:after {
+    content: " 』";
+}
+
+.hidden {
+    display: none;
 }
 
 /* ==========================================================================
@@ -365,194 +404,35 @@ pre code {
    ========================================================================== */
 
 footer {
-    border-top: 1px solid var(--border);
-    background-color: var(--bg-page);
+    margin-top: 40px;
+    border-top: 1px dashed var(--accent-color-3);
+}
+
+footer .container {
+    padding-top: 20px;
 }
 
 footer p {
-    font-size: 0.8125rem;
-    color: var(--text-faint);
-}
-
-/* ==========================================================================
-   Generated markup
-   build.py emits Markdown-derived markup (.hero, .card, .post-list,
-   .post-header, .site-nav). These rules map it onto the system above.
-   ========================================================================== */
-
-/* --- Site nav bar ------------------------------------------------------- */
-
-.site-nav .container {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding-bottom: 0;
-}
-
-.site-nav .site-name {
-    padding: 0;
-    border: 0;
-    background: none;
-    border-radius: 0;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.site-nav .site-name:hover {
-    background: none;
-    color: var(--accent);
-}
-
-.site-nav ul {
-    margin-top: 0;
-}
-
-/* --- Page headings and hero --------------------------------------------- */
-
-main h1 {
-    font-size: 2rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-    color: var(--text-primary);
-}
-
-.hero {
-    margin: var(--space-2) 0 var(--space-7);
-}
-
-.hero p {
-    font-size: 1rem;
-    color: var(--text-secondary);
-    max-width: 62ch;
-}
-
-/* --- Blog index listing -------------------------------------------------- */
-
-.post-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    margin-top: var(--space-5);
-}
-
-.post-list h2 {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    text-transform: none;
-    color: var(--text-primary);
-    border-bottom: 0;
-    padding-bottom: 0;
     margin-bottom: 0;
-}
-
-.post-list h2 a {
-    color: var(--text-primary);
-}
-
-.post-list h2 a:hover {
-    color: var(--accent);
-}
-
-.excerpt {
-    font-size: 0.9375rem;
-    color: var(--text-secondary);
-    margin-top: var(--space-2);
-}
-
-/* --- Article prose ------------------------------------------------------- */
-
-.post-header {
-    background: none;
-    padding: 0 0 var(--space-4);
-}
-
-.post-header h1 {
-    font-size: 1.75rem;
-    line-height: 1.25;
-}
-
-/* Inside an article a heading is content, not a section label. */
-.post h2,
-.post h3 {
-    text-transform: none;
-    letter-spacing: -0.01em;
-    color: var(--text-primary);
-    border-bottom: 0;
-    padding-bottom: 0;
-    margin-bottom: var(--space-3);
-}
-
-.post h2 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-top: var(--space-6);
-}
-
-.post h3 {
-    font-size: 1.0625rem;
-    margin-top: var(--space-5);
-}
-
-.post p + p,
-.post ul,
-.post ol,
-.post blockquote {
-    margin-top: var(--space-4);
-}
-
-.post ul,
-.post ol {
-    padding-left: var(--space-5);
-}
-
-.post li + li {
-    margin-top: var(--space-1);
-}
-
-.post blockquote {
-    border-left: 3px solid var(--border-strong);
-    padding-left: var(--space-4);
-    color: var(--text-secondary);
+    font-style: italic;
+    color: var(--font-color-emp-less);
 }
 
 /* ==========================================================================
-   Responsive
+   3rd party styling
    ========================================================================== */
 
-@media (max-width: 600px) {
-    .container {
-        width: 92%;
-    }
-
-    header h1 {
-        font-size: 1.625rem;
-    }
-
-    .achievements,
-    .project,
-    .post,
-    .card,
-    .post-list > li {
-        padding: var(--space-4);
-    }
-
-    main h1 {
-        font-size: 1.625rem;
-    }
-
-    .post-header h1 {
-        font-size: 1.5rem;
-    }
+.katex {
+    color: black;
+    font-family: var(--font-mono);
+    font-size: var(--std-font-size);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none !important;
-    }
+.mermaid {
+    text-align: center;
+}
+
+.mermaid .nodeLabel {
+    font-family: var(--font-mono);
+    font-size: var(--std-font-size);
 }
