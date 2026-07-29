@@ -91,7 +91,7 @@ h3 a:hover {
 }
 
 /* Publication and project styles */
-.achievements, .project {
+.achievements, .project, .post-card {
     margin-bottom: 20px;
 }
 
