@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Slop — Indra Mahib</title>
+    <meta name="description" content="On the flood of generated text that reads like writing but says nothing, and why the fix is taste rather than better detectors.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="site-nav">
+        <div class="container">
+            <a class="site-name" href="../index.html">Indra Mahib</a>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../blog/index.html">Blog</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="post">
+            <header class="post-header">
+                <h1>AI Slop</h1>
+                <p class="meta"><time datetime="2026-07-30">July 30, 2026</time></p>
+            </header>
+            <p>There is a particular texture to text that nobody actually wrote. It is grammatical, evenly paced, and confident. It opens by restating the question, offers three parallel points of equal weight, and closes by noting that the topic is nuanced and that time will tell. Nothing in it is wrong. Nothing in it is load-bearing either. The word that stuck for this is <strong>slop</strong>, and once you have a name for the texture you start seeing it everywhere.</p>
+            <h2 id="what-slop-actually-is">What slop actually is</h2>
+            <p>Slop is not the same thing as being wrong. A confidently incorrect sentence is at least a claim — you can check it, argue with it, learn something when it breaks. Slop is what happens when the cost of producing plausible sentences drops to roughly zero while the cost of reading them stays exactly where it was. The output is optimized for looking like an answer rather than for being one, and the asymmetry lands entirely on the reader.</p>
+            <p>The statistics version of this is familiar to anyone who has graded a report. A model gets fit, a table of coefficients gets pasted in, and every row gets a sentence: this variable is positive and significant, that one is not. No one asks whether the design supports the claim, whether the standard errors mean what they appear to mean, or whether the effect is large enough to care about. The prose is fluent and the analysis is empty. Generated text just industrializes a habit that already existed.</p>
+            <p>What makes it corrosive is that slop is cheap to make and expensive to evaluate. Reviewing a paragraph honestly takes about as long as writing one honestly, so a reviewer facing ten generated paragraphs is quietly asked to donate ten paragraphs&rsquo; worth of attention. Multiply that across a team, a course, an open source issue tracker, and the shared pool of attention that used to make review work starts to drain. Simon Willison has written <a href="https://simonwillison.net/2024/May/8/slop/">a good short piece on why &ldquo;slop&rdquo; is a useful word</a> — the argument being that naming the behavior gives people something to point at, the way &ldquo;spam&rdquo; did.</p>
+            <h2 id="the-tell-is-structural">The tell is structural</h2>
+            <p>You can usually spot it without a detector. Slop hedges in both directions at once so it can never be caught out. It reaches for tricolons because three items feel complete. It never names the thing it would be embarrassing to be wrong about. Real writing commits: it says <em>this</em> number, <em>this</em> method, <em>this</em> is the part I am unsure of and here is why.</p>
+            <p>That last one is the sharpest test. Generated prose almost never volunteers a specific weakness, because a specific weakness requires knowing where the argument would actually break. Ask any piece of writing what would falsify it. If there is no answer, the paragraphs were decoration.</p>
+            <pre><code class="language-r"># Reporting a fit honestly means showing the parts that could embarrass you.
+library(glmnet)
+
+fit &lt;- cv.glmnet(X, y, alpha = 1, nfolds = 10)
+
+# The coefficient table is the easy half.
+coefs &lt;- coef(fit, s = &quot;lambda.1se&quot;)
+
+# The half that gets left out of slop:
+#   - how lambda was chosen, and how much the fit moves if you reseed the folds
+#   - the CV error at lambda.1se vs. lambda.min, not just the selected set
+#   - which variables drop in and out across resamples
+stability &lt;- replicate(200, {
+  idx &lt;- sample(nrow(X), replace = TRUE)
+  as.vector(coef(cv.glmnet(X[idx, ], y[idx], alpha = 1), s = &quot;lambda.1se&quot;) != 0)
+})
+
+selection_rate &lt;- rowMeans(stability)
+print(round(sort(selection_rate, decreasing = TRUE)[1:10], 3))
+</code></pre>
+            <p>The block above is not interesting because of the model. It is interesting because it forces a number to exist that the writer would rather not print. If a variable shows up in 38% of bootstrap resamples, no amount of fluent prose about its importance survives contact with that figure.</p>
+            <h2 id="not-a-tooling-problem">Not a tooling problem</h2>
+            <p>The tempting response is a detector: some classifier that flags generated text and restores the old equilibrium. It will not work, and it is aiming at the wrong target anyway. Plenty of human writing is slop, and a well-edited paragraph that started as a draft from a model is genuinely fine. The property worth defending is not provenance but whether anyone took responsibility for the claims.</p>
+            <p>So the practical filter is boring. Does the piece contain a number, a name, or a mechanism that someone had to go find? Does it say anything that would be awkward if it turned out to be false? Would the author notice if you deleted the third paragraph? Writing that survives those questions is worth the reader&rsquo;s time regardless of what produced the first draft, and writing that fails them was never worth it regardless either.</p>
+            <p>Use the tools. Just be the one who signs the output.</p>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Indra Mahib. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

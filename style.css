@@ -207,7 +207,9 @@ h3 a:hover {
 
 .achievements,
 .project,
-.post {
+.post,
+.card,
+.post-list > li {
     padding: var(--space-4) var(--space-5);
     background-color: var(--bg-card);
     border: 1px solid var(--border);
@@ -217,14 +219,17 @@ h3 a:hover {
 
 .achievements:hover,
 .project:hover,
-.post:hover {
+.post:hover,
+.card:hover,
+.post-list > li:hover {
     background-color: var(--bg-card-hover);
     border-color: var(--border-strong);
 }
 
 .achievements > * + *,
 .project > * + *,
-.post > * + * {
+.post > * + *,
+.card > * + * {
     margin-top: var(--space-2);
 }
 
@@ -370,6 +375,153 @@ footer p {
 }
 
 /* ==========================================================================
+   Generated markup
+   build.py emits Markdown-derived markup (.hero, .card, .post-list,
+   .post-header, .site-nav). These rules map it onto the system above.
+   ========================================================================== */
+
+/* --- Site nav bar ------------------------------------------------------- */
+
+.site-nav .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: 0;
+}
+
+.site-nav .site-name {
+    padding: 0;
+    border: 0;
+    background: none;
+    border-radius: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.site-nav .site-name:hover {
+    background: none;
+    color: var(--accent);
+}
+
+.site-nav ul {
+    margin-top: 0;
+}
+
+/* --- Page headings and hero --------------------------------------------- */
+
+main h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.hero {
+    margin: var(--space-2) 0 var(--space-7);
+}
+
+.hero p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 62ch;
+}
+
+/* --- Blog index listing -------------------------------------------------- */
+
+.post-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+}
+
+.post-list h2 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--text-primary);
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.post-list h2 a {
+    color: var(--text-primary);
+}
+
+.post-list h2 a:hover {
+    color: var(--accent);
+}
+
+.excerpt {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    margin-top: var(--space-2);
+}
+
+/* --- Article prose ------------------------------------------------------- */
+
+.post-header {
+    background: none;
+    padding: 0 0 var(--space-4);
+}
+
+.post-header h1 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+}
+
+/* Inside an article a heading is content, not a section label. */
+.post h2,
+.post h3 {
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-bottom: var(--space-3);
+}
+
+.post h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: var(--space-6);
+}
+
+.post h3 {
+    font-size: 1.0625rem;
+    margin-top: var(--space-5);
+}
+
+.post p + p,
+.post ul,
+.post ol,
+.post blockquote {
+    margin-top: var(--space-4);
+}
+
+.post ul,
+.post ol {
+    padding-left: var(--space-5);
+}
+
+.post li + li {
+    margin-top: var(--space-1);
+}
+
+.post blockquote {
+    border-left: 3px solid var(--border-strong);
+    padding-left: var(--space-4);
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
    Responsive
    ========================================================================== */
 
@@ -384,8 +536,18 @@ footer p {
 
     .achievements,
     .project,
-    .post {
+    .post,
+    .card,
+    .post-list > li {
         padding: var(--space-4);
+    }
+
+    main h1 {
+        font-size: 1.625rem;
+    }
+
+    .post-header h1 {
+        font-size: 1.5rem;
     }
 }
 
